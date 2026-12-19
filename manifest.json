@@ -1,0 +1,1 @@
+{"name": "مشغّل IPTV", "short_name": "IPTV Player", "start_url": ".", "display": "standalone", "background_color": "#070b1d", "theme_color": "#070b1d", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
