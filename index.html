@@ -13,12 +13,12 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070b1d;--panel:#12172e;--panel2:#1a2040;--text:#fff;--muted:#9aa3c7;--accent:#e91e63;--green:#5da98a;--radius:18px}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+html,body{margin:0;min-height:100%;overflow-x:hidden;max-width:100vw;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 body{background:radial-gradient(900px 500px at 85% -10%,#1c2450 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#14204a 0,transparent 55%),var(--bg)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:110px 110px}
 button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 input,select{font-family:inherit}
-.screen{display:none;position:relative;z-index:1;min-height:100dvh;padding:22px clamp(14px,4vw,54px) 34px}
+.screen{display:none;position:relative;z-index:1;min-height:100dvh;width:100%;padding:22px clamp(14px,4vw,54px) 34px}
 .screen.active{display:block}
 /* ===== Home ===== */
 .topbar{display:flex;align-items:center;gap:14px;direction:ltr}
@@ -48,16 +48,17 @@ input,select{font-family:inherit}
 .page-head{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto 20px}
 .page-head h1{font-size:28px;margin:0}
 .back{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 20px;font-size:17px;font-weight:700}
-.wrap{max-width:1180px;margin:0 auto}
-.card{background:rgba(18,23,46,.88);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:22px;margin-bottom:18px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tab{background:var(--panel2);border-radius:999px;padding:12px 24px;font-size:17px;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;width:100%}
+.card{width:100%;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35);background:linear-gradient(160deg,rgba(26,32,64,.92),rgba(13,17,38,.92));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tab{background:var(--panel2);border-radius:999px;padding:13px 8px;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.on{background:linear-gradient(90deg,#7b2ff7,#f107a3)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:7px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field[hidden]{display:none!important}
 .field.full{grid-column:1/-1}
 .field label{color:var(--muted);font-weight:700;font-size:15px}
-.field input{background:#0b1026;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px 16px;color:#fff;font-size:17px;direction:ltr;text-align:left}
+.field input{width:100%;min-width:0;background:#0b1026;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px 16px;color:#fff;font-size:17px;direction:ltr;text-align:left}
 .field input.ar{direction:rtl;text-align:right}
 .field input:focus{outline:2px solid #7b2ff7}
 .btn{background:linear-gradient(90deg,#7b2ff7,#f107a3);border-radius:14px;padding:15px 30px;font-size:18px;font-weight:900}
@@ -67,9 +68,9 @@ input,select{font-family:inherit}
 .btn:disabled{opacity:.55;cursor:wait}
 .note{color:var(--muted);line-height:1.8;font-size:15px}
 .plist{display:grid;gap:12px}
-.pitem{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.pitem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
 .pitem.active{border-color:#f107a3}
-.pitem .grow{flex:1;min-width:0}
+.pitem .grow{flex:1 1 220px;min-width:0}
 .pitem .nm{font-weight:900;font-size:19px}
 .pitem .sub{color:var(--muted);font-size:14px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
@@ -90,7 +91,7 @@ input,select{font-family:inherit}
 .chan .num{color:var(--muted);font-weight:800;min-width:34px;text-align:center}
 .chan.playing .num{color:#5a4300}
 .chan img{width:46px;height:46px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.08)}
-.chan .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chan .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fav{background:none;font-size:22px;opacity:.35;padding:6px}
 .fav.on{opacity:1;color:#ffc107}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
@@ -127,6 +128,19 @@ input,select{font-family:inherit}
 .switch.on::after{transform:translateX(-26px)}
 @media(max-width:1100px){.browse.with-preview{grid-template-columns:250px 1fr}.preview{grid-column:1/-1;position:static;order:-1}}
 @media(max-width:760px){
+ .screen{padding:16px 12px 30px}
+ .page-head h1{font-size:23px}
+ .card{padding:16px;border-radius:16px}
+ .tab{font-size:14px;padding:12px 4px}
+ .btn{padding:14px 20px;font-size:16px}
+ .pitem .btn{flex:1}
+ .topbar{flex-wrap:wrap}
+ .logo{font-size:22px}
+ .iconbtn{width:46px;height:46px}
+ .home-foot{gap:8px}.pill{padding:8px 12px;font-size:13px}
+ .chan{font-size:15px;padding:10px 12px}
+ .preview .now{flex-wrap:wrap}
+
  .home-grid{grid-template-columns:1fr 1fr;margin-top:4vh}
  .tile.live{grid-column:1/-1;min-height:230px}
  .tile{min-height:200px}.tile .ic{font-size:62px}.tile .lb{font-size:22px}
@@ -136,7 +150,7 @@ input,select{font-family:inherit}
  .cats{position:static;max-height:none;display:flex;overflow-x:auto;gap:8px;align-items:center}
  .cats .searchbox{min-width:170px;margin:0}
  .cat{width:auto;white-space:nowrap;margin:0}
- .form-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
  .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 }
 </style>
@@ -162,7 +176,7 @@ input,select{font-family:inherit}
   <div class="home-foot">
     <span class="pill">القائمة الحالية: <b id="active-name">لا توجد قائمة بعد</b></span>
     <span class="pill">بياناتك تُحفظ على جهازك فقط</span>
-    <span class="pill">الإصدار 1.0.0</span>
+    <span class="pill">الإصدار 1.1.0</span>
   </div>
 </section>
 
@@ -188,7 +202,7 @@ input,select{font-family:inherit}
         <button class="btn" id="btn-connect" onclick="connectPlaylist()">اتصال وحفظ</button>
         <button class="btn ghost" onclick="loadDemo()">تجربة بقنوات تجريبية</button>
       </div>
-      <p class="note">اسم المستخدم وكلمة السر يُحفظان داخل متصفح جهازك فقط ولا يُرسلان إلا إلى سيرفر اشتراكك نفسه. بعض السيرفرات تمنع التشغيل من المتصفح (CORS) أو تستخدم رابط http غير آمن؛ عندها جرّب رابط M3U أو تأكد أن السيرفر يدعم https.</p>
+      <p class="note">اسم المستخدم وكلمة السر يُحفظان داخل متصفح جهازك فقط ولا يُرسلان إلا إلى سيرفر اشتراكك نفسه. إذا كان السيرفر http أو يمنع المتصفح، يحاول المشغّل تلقائيًا عبر https ثم عبر وسيط عام؛ الوسيط يمرّر رابط الاتصال فقط، فاستخدمه مع اشتراكات تجريبية أو موثوقة.</p>
     </div>
     <div class="card">
       <h2 style="margin-top:0">قوائمك المحفوظة</h2>
@@ -236,7 +250,7 @@ input,select{font-family:inherit}
         <button class="btn danger" onclick="clearAll()">حذف كل القوائم والبيانات</button>
       </div>
     </div>
-    <div class="card"><p class="note" style="margin:0">مشغّل IPTV — الإصدار 1.0.0<br>يدعم Xtream Codes وملفات وروابط M3U، والبث بصيغة HLS.</p></div>
+    <div class="card"><p class="note" style="margin:0">مشغّل IPTV — الإصدار 1.1.0<br>يدعم Xtream Codes وملفات وروابط M3U، والبث بصيغة HLS.</p></div>
   </div>
 </section>
 
@@ -324,6 +338,14 @@ async function connectPlaylist(){
   }else if(tab==="m3uurl"){
     p.url=$("f-url").value.trim();
     if(!p.url){toast("أدخل رابط ملف M3U");return}
+    try{
+      const u=new URL(p.url);
+      const un=u.searchParams.get("username"),pw=u.searchParams.get("password");
+      if(/get\.php/i.test(u.pathname)&&un&&pw){
+        p.type="xtream";p.server=u.origin;p.username=un;p.password=pw;delete p.url;
+        toast("حوّلت الرابط تلقائيًا إلى Xtream Codes");
+      }
+    }catch(e){}
   }else{
     const f=$("f-file").files[0];
     if(!f){toast("اختر ملف M3U أولًا");return}
@@ -365,12 +387,47 @@ function deletePlaylist(id){
   store.set("iptv_playlists_v1",playlists);renderPlaylists();renderHome();
 }
 
+
+/* ---------- Smart fetch: direct, https upgrade, proxy fallback ---------- */
+const PROXIES=[
+  u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+  u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u),
+  u=>"https://api.corsproxy.org/"+u
+];
+let workingProxy=-1;
+function proxify(url){
+  if(!/^http:\/\//i.test(url))return url;
+  const i=workingProxy>=0?workingProxy:0;
+  return PROXIES[i](url);
+}
+async function fetchWithTimeout(url,ms){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{return await fetch(url,{signal:c.signal})}finally{clearTimeout(t)}
+}
+async function fetchSmartText(url){
+  const attempts=[];
+  if(/^http:\/\//i.test(url))attempts.push({u:url.replace(/^http:/i,"https:"),via:-1});
+  attempts.push({u:url,via:-1});
+  PROXIES.forEach((p,i)=>attempts.push({u:p(url),via:i}));
+  let lastErr=null;
+  for(const a of attempts){
+    try{
+      const r=await fetchWithTimeout(a.u,20000);
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const text=await r.text();
+      if(!text||text.length<2)throw new Error("empty");
+      workingProxy=a.via;
+      return text;
+    }catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("fetch failed");
+}
+
 /* ---------- Xtream ---------- */
 async function xtreamApi(p,action,extra=""){
   const url=`${p.server}/player_api.php?username=${encodeURIComponent(p.username)}&password=${encodeURIComponent(p.password)}${action?"&action="+action:""}${extra}`;
-  const r=await fetch(url);
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  return r.json();
+  const text=await fetchSmartText(url);
+  return JSON.parse(text);
 }
 async function loadXtream(p){
   const auth=await xtreamApi(p,"");
@@ -431,9 +488,7 @@ function parseM3U(text){
 async function loadM3U(p){
   let text=p.content;
   if(p.type==="m3uurl"){
-    const r=await fetch(p.url);
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    text=await r.text();
+    text=await fetchSmartText(p.url.replace(/output=mpegts/i,"output=hls"));
   }
   const d=parseM3U(text||"");
   if(!d.live.length&&!d.movies.length&&!d.series.length)throw new Error("empty");
@@ -521,13 +576,24 @@ function renderResults(){
 /* ---------- Playback ---------- */
 function attachStream(video,url,onError){
   const isHls=/\.m3u8(\?|$)/i.test(url)||url.includes("/live/");
+  const needsProxy=/^http:\/\//i.test(url)&&location.protocol==="https:";
   if(isHls&&window.Hls&&Hls.isSupported()){
-    const h=new Hls({enableWorker:true});
-    h.loadSource(url);h.attachMedia(video);
+    const cfg={enableWorker:true};
+    if(needsProxy){
+      const Base=Hls.DefaultConfig.loader;
+      cfg.loader=class extends Base{
+        load(context,config,callbacks){
+          if(/^http:\/\//i.test(context.url))context.url=proxify(context.url);
+          super.load(context,config,callbacks);
+        }
+      };
+    }
+    const h=new Hls(cfg);
+    h.loadSource(needsProxy?proxify(url):url);h.attachMedia(video);
     h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&onError)onError()});
     return h;
   }
-  video.src=url;
+  video.src=needsProxy?proxify(url):url;
   video.onerror=()=>onError&&onError();
   return null;
 }
